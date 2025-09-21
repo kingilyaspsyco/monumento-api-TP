@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>WS Monumento</title>
+<pre id="log" style="font-family:ui-monospace, Menlo, monospace;white-space:pre-wrap"></pre>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script>
+  const log = (m)=>document.getElementById('log').textContent += m + "\n";
+
+  const TOKEN = window.prompt("Paste your JWT (from /api/login):");
+
+  const socket = io("http://localhost:3000", { auth: { token: TOKEN } });
+
+  socket.on("connect",      ()=>log("✅ connected as " + socket.id));
+  socket.on("connect_error",(e)=>log("❌ connect_error: " + e.message));
+
+  socket.on("newMonument", (msg) => {
+    log("🔔 newMonument: " + JSON.stringify(msg));
+  });
+;
+</script>
